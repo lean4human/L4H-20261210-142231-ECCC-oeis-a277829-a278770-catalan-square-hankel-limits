@@ -24,6 +24,30 @@
           "value": "这两条猜想确定了移位 1 和移位 2 的卡塔兰数平方 Hankel 行列式共同的对数增长主项。"
         }
       },
+      "review": {
+        "boundary_cases": "The source uses the empty-determinant convention at size zero. The limit follows positive integer sizes. The value at zero of the Lean totalized division is irrelevant to the natural atTop filter.",
+        "correspondence": {
+          "conclusion": "For each of the two shifts, the real logarithm of the corresponding determinant divided by the square of the size tends to two times the natural logarithm of two.",
+          "correspondence": "The finite matrix uses Fin n for both axes, the natural Catalan number coerced to the reals, and a square on each entry. The target conjoins the two original limit equalities through Tendsto atTop.",
+          "definitions": "For each nonnegative Catalan index the binomial expression is the usual Catalan number. Reindexing both row and column from zero gives the entry at index i+j+1 for A277829 and i+j+2 for A278770, squared before the real determinant.",
+          "hypotheses": "The sources specify the two shifts and use integer matrix sizes. The determinants are real and the logarithm is natural. Each limit is asserted unconditionally.",
+          "reviewer": "site-review-hO-A29XSvc1lUg9njJF9sNpEhmBGUzG0XLkauA--iso",
+          "scope": "The proposition covers both dated FORMULA conjectures. The A277829 COMMENTS request for an exact sequence formula is a separately recorded source question.",
+          "source_statement": "The source consists of the A277829 FORMULA conjecture dated 29 November 2016 and the A278770 FORMULA conjecture dated 28 November 2016, each stated for its own determinant sequence."
+        },
+        "dependencies": "The target uses Mathlib Catalan numbers, finite matrix determinants, Real.log and the atTop and nhds filters. The separate proof file imports the cited fixed TrureTuring module and invokes its conjunction.",
+        "domains": "Catalan indices, matrix sizes and finite row and column indices are natural numbers. Matrix entries, determinants, the normalized logarithm and the limiting constant are real.",
+        "evidence": {
+          "audit_sha256": "086b5898b44efbf20f758380c6ff962dba1b45982e482804b5e98667cbc86c63",
+          "owner_pull_request": 1,
+          "proposal_sha256": "33b02bf329c7e00d20473ce8f77fbc8117175d3fdbeca8b332782dbf90705372"
+        },
+        "nonvacuity": "The natural atTop filter has arbitrarily large sizes and the target carries no antecedent. The fixed upstream limits proof invokes strict positivity for all sizes of both determinants, as needed for the classical logarithms.",
+        "preparer": "site-publication-0bfa2c0c4f944baa331f01a74dd2e598ebd10a83",
+        "reviewer": "site-review-hO-A29XSvc1lUg9njJF9sNpEhmBGUzG0XLkauA--iso",
+        "source_sha256": "ae73d666aaaa03d7e588fbad62abbcd887f0b4a5e94e918fd16eff96a6ba8775",
+        "target_digest": "2d167b317a074e6c00adf89c3fe1eee1903d87348e386ca2b4a6991bf402911e"
+      },
       "source": {
         "authors": [
           "Vaclav Kotesovec"
@@ -34,7 +58,7 @@
         "revision": "0bfa2c0c4f944baa331f01a74dd2e598ebd10a83",
         "sha256": "ae73d666aaaa03d7e588fbad62abbcd887f0b4a5e94e918fd16eff96a6ba8775"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2d167b317a074e6c00adf89c3fe1eee1903d87348e386ca2b4a6991bf402911e"
     }
   }
