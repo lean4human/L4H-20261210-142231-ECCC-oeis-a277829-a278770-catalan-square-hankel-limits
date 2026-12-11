@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The formula gives Catalan number one at m=0. The two selected shifts make the least index used in the nonempty matrices one or two.",
+      "clause": "catalan-index-and-value",
+      "conclusion": "The Lean matrix entries use the same Catalan value, with the square taken on that real value at each entry.",
+      "definitions": "The displayed binomial coefficient with denominator m+1 is the usual Catalan number. Lean takes Mathlib catalan at that index and coerces its value into the reals.",
+      "dependencies": "Mathlib catalan supplies the Catalan sequence and the natural-to-real coercion gives the element type required by Matrix.det.",
+      "hypotheses": "The formula applies at all natural indices and its defining denominator m+1 is positive throughout this domain.",
+      "nonvacuity": "The Catalan formula assigns a value for every natural index. Both fixed shifts therefore give defined matrix entries at every positive size.",
+      "quantifiers": "The source defines the m-th Catalan number for every nonnegative integer m. Each Lean entry supplies a natural argument formed from finite indices and the shift.",
+      "scope_and_credit": "The Catalan formula fixes the common sequence used by both OEIS definitions. Kotesovec receives credit for the two limit conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the index type Fin 0 is empty. The determinant of the empty matrix is the empty product, one, which is the source convention.",
+      "clause": "shifted-determinant",
+      "conclusion": "Matrix.det applies to the matrix of squared entries indexed by Fin n on both axes. The same two determinants occur under the logarithms in the Lean target.",
+      "definitions": "Putting each one-based index equal to its zero-based index plus one changes the A277829 argument i+j−1 to the shift-one argument and the A278770 argument i+j to the shift-two argument.",
+      "dependencies": "Matrix.det and Fin are supplied by Mathlib. Coercing Catalan numbers into the reals before squaring produces the same real entries as the OEIS definitions.",
+      "hypotheses": "Both matrices have real entries. The shift is fixed separately for each limit. No invertibility or positivity premise is imposed on the target.",
+      "nonvacuity": "Every natural size determines a square matrix. The archived positivity result supplies positive real determinants for both source shifts.",
+      "quantifiers": "For each of shifts one and two and each natural size n, all integer row and column indices from zero through n−1 enter the square matrix.",
+      "scope_and_credit": "The A277829 and A278770 determinant programs specify distinct sequences, and the frozen definition specializes to each under its own shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size-zero determinant is one. Positive integer sizes give positive denominators, and the limit is unaffected by the totalized quotient at zero.",
+      "clause": "real-domain-and-log",
+      "conclusion": "Real.log is the natural logarithm used by both conclusions. The cast of the natural size makes division by its square real division.",
+      "definitions": "The matrix and its determinant are real-valued in Lean. Both normalized expressions use Real.log with a real denominator and real limiting value.",
+      "dependencies": "The frozen target uses Mathlib real logarithms and real matrix determinants. The positivity results are used by the cited proof of the limits.",
+      "hypotheses": "The prose specifies the scalar domain and the logarithm base. These conventions introduce no additional premise for either Tendsto assertion.",
+      "nonvacuity": "The fixed upstream proof uses strict positivity at every size for shifts one and two, which justifies the classical real natural logarithm.",
+      "quantifiers": "The real determinant and natural-logarithm conventions apply uniformly to both sequences over the given natural matrix sizes.",
+      "scope_and_credit": "Natural logarithms and the real determinant reproduce the conventions for Kotesovec’s two numerical limits, with both sequences retaining their original shifts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A277829 explicitly records a(0)=1. The Lean function has a value at zero and the natural atTop filter excludes any effect of that point.",
+      "clause": "a277829-log-limit",
+      "conclusion": "The first conjunct states convergence of the shift-one natural log quotient with denominator n squared to the real value two times Real.log of two.",
+      "definitions": "A277829 uses the one-based square at Catalan index i+j−1. Reindexing both axes gives squaredCatalanHankelDet with shift one.",
+      "dependencies": "The Lean statement uses Matrix.det and Mathlib filters. The first projection of the fixed TrureTuring conjunction proves the same limit.",
+      "hypotheses": "The conclusion is unconditional over natural sizes at infinity. The real determinant and natural logarithm conventions apply.",
+      "nonvacuity": "Natural sizes are unbounded and the fixed upstream proof invokes the first strict positivity result for the determinant under this logarithm.",
+      "quantifiers": "The first source limit runs through unbounded positive integers. Lean Tendsto on natural atTop tests exactly that behavior as the size tends to infinity.",
+      "scope_and_credit": "Kotesovec posed this FORMULA conjecture on 29 November 2016. The archived A277829 entry attributes its later written proof to Wenlin Zhang and Haobo Ma.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The archive and transcription specify the size-zero determinant convention. Including zero in the Lean function leaves natural atTop convergence unaffected.",
+      "clause": "a278770-log-limit",
+      "conclusion": "The second conjunct states convergence of the shift-two natural log quotient with denominator n squared to the real value two times Real.log of two.",
+      "definitions": "The registered A278770 transcription records the one-based square at Catalan index i+j. Reindexing both axes gives squaredCatalanHankelDet with shift two.",
+      "dependencies": "The statement uses the same Mathlib determinant, real logarithm and filters. The second projection of the fixed TrureTuring conjunction proves this limit.",
+      "hypotheses": "The second limit is asserted without a premise and uses the same real determinant and natural-logarithm conventions as the first.",
+      "nonvacuity": "Natural sizes are unbounded and the fixed upstream proof invokes the second strict positivity result for the determinant under this logarithm.",
+      "quantifiers": "The second source limit runs through unbounded positive integers. Lean Tendsto on natural atTop has the same eventual quantification.",
+      "scope_and_credit": "Kotesovec posed the A278770 conjecture on 28 November 2016 according to the registered source transcription. The cited fixed TrureTuring declaration supplies the formal proof of this limit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "33b02bf329c7e00d20473ce8f77fbc8117175d3fdbeca8b332782dbf90705372",
+  "repository": "lean4human/L4H-20261210-142231-ECCC-oeis-a277829-a278770-catalan-square-hankel-limits",
+  "reviewer_operation": "site-review-hO-A29XSvc1lUg9njJF9sNpEhmBGUzG0XLkauA--iso",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the standard Catalan values, both squared-entry Hankel shifts over the reals, the empty determinant, the natural logarithm and both equalities along positive sizes. The first formula agrees with the archived A277829 entry and the second agrees with the registered A278770 source transcription. The frozen Lean proposition contains both limits with the same shifts, square denominator and common constant, with no added hypothesis. The A277829 COMMENTS exact-formula request has a separate source locator and is outside the two FORMULA conjectures registered here.",
+  "source_digest": "ae73d666aaaa03d7e588fbad62abbcd887f0b4a5e94e918fd16eff96a6ba8775",
+  "target_id": "proposition"
+}

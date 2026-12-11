@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonnegative integer $m$, let $C_m=\\frac{1}{m+1}\\binom{2m}{m}$ be the $m$-th Catalan number. For $r\\in\\{1,2\\}$ and $n\\ge 0$, define",
+      "id": "catalan-index-and-value",
+      "lean_fragment": "    fun i j => (catalan (i.val + j.val + r) : ℝ) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nD_r(n)=\\det\\bigl(C_{i+j+r}^{\\,2}\\bigr)_{0\\le i,j<n},\n\\qquad D_r(0)=1.\n$$",
+      "id": "shifted-determinant",
+      "lean_fragment": "noncomputable def squaredCatalanHankelDet (r n : ℕ) : ℝ :=\n  let entries : Matrix (Fin n) (Fin n) ℝ :=\n    fun i j => (catalan (i.val + j.val + r) : ℝ) ^ 2\n  Matrix.det entries",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The determinants are over the real numbers, and the logarithm is natural.",
+      "id": "real-domain-and-log",
+      "lean_fragment": "noncomputable def squaredCatalanHankelDet (r n : ℕ) : ℝ :=\n  let entries : Matrix (Fin n) (Fin n) ℝ :=\n    fun i j => (catalan (i.val + j.val + r) : ℝ) ^ 2\n  Matrix.det entries\n\ndef wishpool_target_prop : Prop :=\n  Tendsto (fun n : ℕ => Real.log (squaredCatalanHankelDet 1 n) / (n : ℝ) ^ 2)\n      atTop (nhds (2 * Real.log 2)) ∧\n    Tendsto (fun n : ℕ => Real.log (squaredCatalanHankelDet 2 n) / (n : ℝ) ^ 2)\n      atTop (nhds (2 * Real.log 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{n\\to\\infty}\\frac{\\log D_1(n)}{n^2}=2\\log 2,",
+      "id": "a277829-log-limit",
+      "lean_fragment": "  Tendsto (fun n : ℕ => Real.log (squaredCatalanHankelDet 1 n) / (n : ℝ) ^ 2)\n      atTop (nhds (2 * Real.log 2)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lim_{n\\to\\infty}\\frac{\\log D_2(n)}{n^2}=2\\log 2.",
+      "id": "a278770-log-limit",
+      "lean_fragment": "    Tendsto (fun n : ℕ => Real.log (squaredCatalanHankelDet 2 n) / (n : ℝ) ^ 2)\n      atTop (nhds (2 * Real.log 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0bfa2c0c4f944baa331f01a74dd2e598ebd10a83",
+  "reading": {
+    "en": {
+      "contribution": "The formal target defines the real determinant on finite natural indices and states both original natural-size limits as separate conjuncts of a single proposition.",
+      "credit": "Vaclav Kotesovec posed the two limits in the OEIS FORMULA entries in November 2016. The A277829 entry credits Wenlin Zhang and Haobo Ma with the first written limit proof. The fixed TrureTuring declaration supplies a formal proof of both limits.",
+      "motivation": "The two OEIS entries ask whether adjacent shifts of the squared-Catalan Hankel determinant have the same leading logarithmic growth, with rate two times the natural logarithm of two.",
+      "statement": "For every nonnegative integer $m$, let $C_m=\\frac{1}{m+1}\\binom{2m}{m}$ be the $m$-th Catalan number. For $r\\in\\{1,2\\}$ and $n\\ge 0$, define\n$$\nD_r(n)=\\det\\bigl(C_{i+j+r}^{\\,2}\\bigr)_{0\\le i,j<n},\n\\qquad D_r(0)=1.\n$$\nThe sequences $D_1$ and $D_2$ are OEIS A277829 and A278770, respectively. Prove both conjectured limits as $n$ tends to infinity through the positive integers.\n$$\n\\lim_{n\\to\\infty}\\frac{\\log D_1(n)}{n^2}=2\\log 2,\n\\qquad\n\\lim_{n\\to\\infty}\\frac{\\log D_2(n)}{n^2}=2\\log 2.\n$$",
+      "title": "Kotesovec’s conjectures on squared Catalan Hankel limits (OEIS A277829 and A278770)"
+    },
+    "zh": {
+      "contribution": "形式化目标以自然数有限下标定义实数行列式，并用合取把两条原始极限完整写入同一命题。",
+      "credit": "两条极限均由 Vaclav Kotesovec 于 2016 年 11 月在 OEIS 的 FORMULA 栏提出。A277829 条目记载 Wenlin Zhang 和 Haobo Ma 证明了第一条极限。固定的 TrureTuring Lean 声明证明两条极限。",
+      "motivation": "两条 OEIS 猜想询问卡塔兰数平方 Hankel 行列式在相邻的两个移位下，除以阶数平方的自然对数极限是否均为二的自然对数的两倍。",
+      "statement": "对每个非负整数 $m$，令 $C_m=\\frac{1}{m+1}\\binom{2m}{m}$ 为第 $m$ 个卡塔兰数。对 $r\\in\\{1,2\\}$ 和 $n\\ge 0$，定义\n$$\nD_r(n)=\\det\\bigl(C_{i+j+r}^{\\,2}\\bigr)_{0\\le i,j<n},\n\\qquad D_r(0)=1.\n$$\n数列 $D_1$ 和 $D_2$ 分别对应 OEIS A277829 和 A278770。证明当 $n$ 沿正整数趋于无穷大时下列两个极限成立。\n$$\n\\lim_{n\\to\\infty}\\frac{\\log D_1(n)}{n^2}=2\\log 2,\n\\qquad\n\\lim_{n\\to\\infty}\\frac{\\log D_2(n)}{n^2}=2\\log 2.\n$$",
+      "title": "Kotesovec 的卡塔兰数平方 Hankel 行列式极限猜想（OEIS A277829 和 A278770）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-142231-ECCC-oeis-a277829-a278770-catalan-square-hankel-limits",
+  "review_scope": {
+    "boundary_cases": "The source uses the empty-determinant convention at size zero. The limit follows positive integer sizes. The value at zero of the Lean totalized division is irrelevant to the natural atTop filter.",
+    "correspondence": {
+      "conclusion": "For each of the two shifts, the real logarithm of the corresponding determinant divided by the square of the size tends to two times the natural logarithm of two.",
+      "correspondence": "The finite matrix uses Fin n for both axes, the natural Catalan number coerced to the reals, and a square on each entry. The target conjoins the two original limit equalities through Tendsto atTop.",
+      "definitions": "For each nonnegative Catalan index the binomial expression is the usual Catalan number. Reindexing both row and column from zero gives the entry at index i+j+1 for A277829 and i+j+2 for A278770, squared before the real determinant.",
+      "hypotheses": "The sources specify the two shifts and use integer matrix sizes. The determinants are real and the logarithm is natural. Each limit is asserted unconditionally.",
+      "reviewer": "site-review-hO-A29XSvc1lUg9njJF9sNpEhmBGUzG0XLkauA--iso",
+      "scope": "The proposition covers both dated FORMULA conjectures. The A277829 COMMENTS request for an exact sequence formula is a separately recorded source question.",
+      "source_statement": "The source consists of the A277829 FORMULA conjecture dated 29 November 2016 and the A278770 FORMULA conjecture dated 28 November 2016, each stated for its own determinant sequence."
+    },
+    "dependencies": "The target uses Mathlib Catalan numbers, finite matrix determinants, Real.log and the atTop and nhds filters. The separate proof file imports the cited fixed TrureTuring module and invokes its conjunction.",
+    "domains": "Catalan indices, matrix sizes and finite row and column indices are natural numbers. Matrix entries, determinants, the normalized logarithm and the limiting constant are real.",
+    "nonvacuity": "The natural atTop filter has arbitrarily large sizes and the target carries no antecedent. The fixed upstream limits proof invokes strict positivity for all sizes of both determinants, as needed for the classical logarithms.",
+    "preparer": "site-publication-0bfa2c0c4f944baa331f01a74dd2e598ebd10a83",
+    "reviewer": "site-review-hO-A29XSvc1lUg9njJF9sNpEhmBGUzG0XLkauA--iso",
+    "source_sha256": "ae73d666aaaa03d7e588fbad62abbcd887f0b4a5e94e918fd16eff96a6ba8775",
+    "target_digest": "2d167b317a074e6c00adf89c3fe1eee1903d87348e386ca2b4a6991bf402911e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vaclav Kotesovec"
+    ],
+    "locator": "OEIS A277829, FORMULA, 29 November 2016, and OEIS A278770, FORMULA, 28 November 2016. The respective one-based Catalan indices i+j−1 and i+j give zero-based Hankel shifts 1 and 2.",
+    "path": "README.md",
+    "prior_credit": "Vaclav Kotesovec posed the two conjectures in 2016. OEIS A277829 credits Wenlin Zhang and Haobo Ma’s 1 October 2026 paper with proving the first limit. The cited fixed TrureTuring theorem proves both limits in Lean.",
+    "revision": "0bfa2c0c4f944baa331f01a74dd2e598ebd10a83",
+    "sha256": "ae73d666aaaa03d7e588fbad62abbcd887f0b4a5e94e918fd16eff96a6ba8775"
+  },
+  "source_digest": "ae73d666aaaa03d7e588fbad62abbcd887f0b4a5e94e918fd16eff96a6ba8775",
+  "sources": {
+    "README.md": {
+      "sha256": "ae73d666aaaa03d7e588fbad62abbcd887f0b4a5e94e918fd16eff96a6ba8775"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\n\nnoncomputable def squaredCatalanHankelDet (r n : ℕ) : ℝ :=\n  let entries : Matrix (Fin n) (Fin n) ℝ :=\n    fun i j => (catalan (i.val + j.val + r) : ℝ) ^ 2\n  Matrix.det entries\n\ndef wishpool_target_prop : Prop :=\n  Tendsto (fun n : ℕ => Real.log (squaredCatalanHankelDet 1 n) / (n : ℝ) ^ 2)\n      atTop (nhds (2 * Real.log 2)) ∧\n    Tendsto (fun n : ℕ => Real.log (squaredCatalanHankelDet 2 n) / (n : ℝ) ^ 2)\n      atTop (nhds (2 * Real.log 2))\n",
+    "state": "preparing",
+    "target_digest": "2d167b317a074e6c00adf89c3fe1eee1903d87348e386ca2b4a6991bf402911e"
+  },
+  "target_id": "proposition"
+}
