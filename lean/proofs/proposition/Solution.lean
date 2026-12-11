@@ -2,8 +2,9 @@
 import Target
 import D5.S3.Constants.Moments.CatalanSquareHankelLimits
 
+open D5.S3.Constants.Moments.CatalanSquareHankelGrowth (catalanSquareHankelDet)
+open D5.S3.Constants.Moments.CatalanSquareHankelLimits (catalan_square_hankel_log_limits)
+
 theorem wishpool_solution : wishpool_target_prop := by
-  simpa only [wishpool_target_prop, squaredCatalanHankelDet,
-    D5.S3.Constants.Moments.CatalanSquareHankelGrowth.catalanSquareHankelDet,
-    D5.S3.Constants.Moments.CatalanSquareHankelGrowth.catalanSquareHankelMatrix] using
-    D5.S3.Constants.Moments.CatalanSquareHankelLimits.catalan_square_hankel_log_limits
+  have det_eq (r n : ℕ) : catalanSquareHankelDet r n = squaredCatalanHankelDet r n := rfl
+  simpa only [wishpool_target_prop, det_eq] using catalan_square_hankel_log_limits
